@@ -401,6 +401,8 @@ const App: React.FC = () => {
         body: JSON.stringify({
           name: connectName.trim(),
           contact: connectContact.trim(),
+          // Pressing "reach out to me" is the request; the server keeps contact details for it.
+          requestFollowup: true,
           phq9_severity: phq.severity,
           gad7_severity: gad.severity,
           suicidal_ideation: (state.answers['p9'] ?? 0) > 0,
@@ -1071,11 +1073,23 @@ const App: React.FC = () => {
                     : 'Done. Someone from the HMC team will follow up with you soon.'}
                 </p>
               ) : connectError ? (
-                <p className="mt-6 text-white/90 text-sm font-medium text-center print:hidden">
-                  {state.language === 'es'
-                    ? 'Algo salio mal. Por favor intenta de nuevo o llama al 988.'
-                    : 'Something went wrong. Please try again or call 988.'}
-                </p>
+                // A failed request for help must not be a dead end: a number to call and a way back.
+                <div role="alert" className="mt-6 text-white text-sm font-medium text-center print:hidden space-y-3">
+                  <p>
+                    {state.language === 'es'
+                      ? 'No pudimos enviar tu solicitud. Llámanos al'
+                      : 'We could not send your request. Call us at'}{' '}
+                    <a href="tel:+13239904325" className="underline font-bold">(323) 990-4325</a>
+                    {state.language === 'es' ? '. Si necesitas apoyo ahora, llama o envía un texto al ' : '. If you need support now, call or text '}
+                    <a href="tel:988" className="underline font-bold">988</a>.
+                  </p>
+                  <button
+                    onClick={() => { setConnectError(false); setConnectFormVisible(true); }}
+                    className="underline underline-offset-4"
+                  >
+                    {state.language === 'es' ? 'Intentar de nuevo' : 'Try again'}
+                  </button>
+                </div>
               ) : !connectFormVisible ? (
                 <button
                   onClick={() => setConnectFormVisible(true)}
