@@ -104,7 +104,7 @@ class GamePlanErrorBoundary extends React.Component<{ children: React.ReactNode 
     // Best-effort logging, never block the UI on a network failure.
     try {
       console.error('Check Yourself render error:', error, info);
-      fetch('https://hmc-volunteer-portal-172668994130.us-central1.run.app/api/public/check-yourself-aggregate', {
+      fetch('https://volunteer.healthmatters.clinic/api/public/check-yourself-aggregate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -375,7 +375,7 @@ const App: React.FC = () => {
     aggregatePinged.current = true;
     const phq = calculatePHQ9(state.answers, state.language);
     const gad = calculateGAD7(state.answers, state.language);
-    fetch('https://hmc-volunteer-portal-172668994130.us-central1.run.app/api/public/check-yourself-aggregate', {
+    fetch('https://volunteer.healthmatters.clinic/api/public/check-yourself-aggregate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -395,7 +395,7 @@ const App: React.FC = () => {
     const phq = calculatePHQ9(state.answers, state.language);
     const gad = calculateGAD7(state.answers, state.language);
     try {
-      const response = await fetch('https://hmc-volunteer-portal-172668994130.us-central1.run.app/api/public/check-yourself-connect', {
+      const response = await fetch('https://volunteer.healthmatters.clinic/api/public/check-yourself-connect', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -661,7 +661,7 @@ const App: React.FC = () => {
 
     // Submit opt-in signal to portal, contact info captured via RSVP separately
     const label = type === 'sms' ? 'SMS Check-In Opt-In' : 'App Community Opt-In';
-    fetch('https://hmc-volunteer-portal-172668994130.us-central1.run.app/api/public/rsvp', {
+    fetch('https://volunteer.healthmatters.clinic/api/public/rsvp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
